@@ -8,6 +8,12 @@
 #include <strings.h>
 #endif
 
+#ifdef _MSC_VER
+#define PRIzu "%Iu"
+#else
+#define PRIzu "%zu"
+#endif
+
 #include <zlib.h>
 
 #include "desmume/state.h"
@@ -441,7 +447,7 @@ int main(int argc, char ** argv)
         state_deinit(core);
         if (state.rom) free(state.rom);
         
-        fprintf(stderr, "ran for %d samples, covering %zu words\n", total_rendered, last_bits_set);
+        fprintf(stderr, "ran for %d samples, covering " PRIzu " words\n", total_rendered, last_bits_set);
     }
     
     {
@@ -482,7 +488,7 @@ int main(int argc, char ** argv)
             return 1;
         }
         
-        fprintf(stderr, "ROM size: %zu bytes\n", rom_bit_count * 4);
+        fprintf(stderr, "ROM size: " PRIzu " bytes\n", rom_bit_count * 4);
         
         for (current_bit = 0; current_bit < rom_bit_count; ++current_bit)
         {
@@ -541,7 +547,7 @@ int main(int argc, char ** argv)
         
         set_le32(rom_block + 4, rom_pointer - rom_block - 8);
         
-        fprintf(stderr, "New ROM uncompressed size: %zu\n", rom_pointer - rom_block);
+        fprintf(stderr, "New ROM uncompressed size: " PRIzu "\n", rom_pointer - rom_block);
         
         strcpy(out_name, argv[1]);
         strcat(out_name, ".trimmed");
@@ -625,7 +631,7 @@ int main(int argc, char ** argv)
         set_le32(out_name + 4, zcrc);
         fwrite(out_name, 1, 8, f_out);
 
-        fprintf(stderr, "New compressed ROM size: %zu\n", z.total_out);
+        fprintf(stderr, "New compressed ROM size: " PRIzu "\n", z.total_out);
         
         deflateEnd(&z);
         
