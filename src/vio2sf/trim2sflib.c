@@ -641,6 +641,7 @@ int main(int argc, char ** argv)
         exe_size_to_skip = get_le32(out_name);
         
         fseek(f_in, 16 + exe_size_to_skip, SEEK_SET);
+        fseek(f_out, 0, SEEK_END);
         
         while (!feof(f_in))
         {
