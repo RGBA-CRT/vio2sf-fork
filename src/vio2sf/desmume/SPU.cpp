@@ -227,7 +227,7 @@ extern "C" int SPU_Init(NDS_state *state, int coreid, int buffersize)
 
 //////////////////////////////////////////////////////////////////////////////
 
-void SPU_Pause(NDS_state *state, int pause)
+extern "C" void SPU_Pause(NDS_state *state, int pause)
 {
 	if (state->SNDCore == NULL) return;
 
@@ -239,7 +239,7 @@ void SPU_Pause(NDS_state *state, int pause)
 
 //////////////////////////////////////////////////////////////////////////////
 
-void SPU_SetVolume(NDS_state *state, int volume)
+extern "C" void SPU_SetVolume(NDS_state *state, int volume)
 {
 	if (state->SNDCore)
 		state->SNDCore->SetVolume(state, volume);
@@ -310,7 +310,7 @@ void SPU_struct::KeyOn(int channel)
 
     thischan.init_resampler();
     resampler_clear(thischan.resampler);
-    resampler_set_quality(thischan.resampler, thischan.format == 3 ? RESAMPLER_QUALITY_BLEP : spuInterpolationMode(state));
+    resampler_set_quality(thischan.resampler, (thischan.format == 3) ? RESAMPLER_QUALITY_BLEP : spuInterpolationMode(state));
 
 	adjust_channel_timer(&thischan);
 

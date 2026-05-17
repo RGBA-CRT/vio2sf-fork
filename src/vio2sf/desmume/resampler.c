@@ -4,7 +4,7 @@
 #include <math.h>
 #if (defined(_M_IX86) || defined(__i386__) || defined(_M_X64) || defined(__amd64__))
 #include <xmmintrin.h>
-#define RESAMPLER_SSE
+// #define RESAMPLER_SSE
 #endif
 #ifdef __APPLE__
 #include <TargetConditionals.h>

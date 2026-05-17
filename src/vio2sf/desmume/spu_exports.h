@@ -1,8 +1,14 @@
 #ifndef _SPU_EXPORTS_H
 #define _SPU_EXPORTS_H
 
+#ifndef SPU_H
+
 #ifndef _SPU_CPP_
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+    
 #include "types.h"
 
 typedef struct NDS_state NDS_state;
@@ -30,6 +36,12 @@ typedef struct SoundInterface_struct
    void (*UnMuteAudio)(NDS_state *);
    void (*SetVolume)(NDS_state *, int volume);
 } SoundInterface_struct;
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // SPU_H
 
 #endif //_SPU_CPP_
 
