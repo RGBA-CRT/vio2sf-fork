@@ -73,7 +73,6 @@ if(NOT MSVC)
 	list(APPEND COMPILE_OPTIONS -fno-exceptions)
 	list(APPEND COMPILE_OPTIONS -fno-asynchronous-unwind-tables -fno-unwind-tables)
 	list(APPEND COMPILE_OPTIONS -ffunction-sections -fdata-sections)
-	list(APPEND COMPILE_OPTIONS -v)
 	
 	target_compile_options(${TARGET_NAME} PUBLIC  $<$<COMPILE_LANGUAGE:CXX>:-fno-rtti>)
 
@@ -83,7 +82,6 @@ if(NOT MSVC)
 	list(APPEND LINK_OPTIONS -Wl,-cref)
 	list(APPEND LINK_OPTIONS -Wl,--enable-stdcall-fixup)
 	list(APPEND LINK_OPTIONS -Wl,--gc-sections)
-	list(APPEND LINK_OPTIONS -v)
 	
 	if(CMAKE_BUILD_TYPE STREQUAL "Debug")
 		list(APPEND LINK_OPTIONS -fstack-protector)
