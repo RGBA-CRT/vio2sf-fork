@@ -97,6 +97,7 @@ endif()
 target_compile_options(${TARGET_NAME} PUBLIC ${COMPILE_OPTIONS})
 target_link_options(${TARGET_NAME} PUBLIC ${LINK_OPTIONS})
 target_link_libraries(${TARGET_NAME} PRIVATE ${LIBS})
+set_property(TARGET ${TARGET_NAME} PROPERTY CXX_STANDARD 11)
 
 install(TARGETS ${TARGET_NAME}
 	RUNTIME DESTINATION bin
